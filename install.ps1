@@ -1,4 +1,4 @@
-# Installs (or updates) Talktomyhand for Windows. In PowerShell:
+# Installs (or updates) Talk to My Hand for Windows. In PowerShell:
 #
 #   irm https://raw.githubusercontent.com/pranavsaji/talktomyhand-releases/main/install.ps1 | iex
 #
@@ -12,11 +12,11 @@
     try {
         [Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor [Net.SecurityProtocolType]::Tls12
 
-        if ([Environment]::OSVersion.Version.Major -lt 10) { throw 'Talktomyhand needs Windows 10 or 11.' }
+        if ([Environment]::OSVersion.Version.Major -lt 10) { throw 'Talk to My Hand needs Windows 10 or 11.' }
         $arch = if ($env:PROCESSOR_ARCHITEW6432) { $env:PROCESSOR_ARCHITEW6432 } else { $env:PROCESSOR_ARCHITECTURE }
         $cpu = if ($arch -eq 'ARM64') { 'arm64' } else { 'x64' }
 
-        Write-Host 'Finding the latest Talktomyhand for Windows...'
+        Write-Host 'Finding the latest Talk to My Hand for Windows...'
         $headers = @{ 'User-Agent' = 'Talktomyhand-Installer'; 'Accept' = 'application/vnd.github+json' }
         $releases = Invoke-RestMethod -Headers $headers -Uri 'https://api.github.com/repos/pranavsaji/talktomyhand-releases/releases?per_page=30'
         $release = $releases |
@@ -36,7 +36,7 @@
         $exe = Join-Path $dir $name
         $sums = Join-Path $dir 'SHA256SUMS.txt'
 
-        Write-Host "Downloading Talktomyhand $version ($cpu, $([math]::Round($exeAsset.size / 1MB)) MB)..."
+        Write-Host "Downloading Talk to My Hand $version ($cpu, $([math]::Round($exeAsset.size / 1MB)) MB)..."
         Invoke-WebRequest -UseBasicParsing -Headers $headers -Uri $exeAsset.browser_download_url -OutFile $exe
         Invoke-WebRequest -UseBasicParsing -Headers $headers -Uri $sumsAsset.browser_download_url -OutFile $sums
 
@@ -58,12 +58,12 @@
         Remove-Item -Recurse -Force $dir -ErrorAction SilentlyContinue
 
         Write-Host ''
-        Write-Host "Talktomyhand $version is installed and running (icon in the bottom-right of the taskbar)." -ForegroundColor Green
-        Write-Host 'Sign in or add a Groq key in the Settings window, then hold Right Ctrl, speak, and let go.'
+        Write-Host "Talk to My Hand $version is installed and running (icon in the bottom-right of the taskbar)." -ForegroundColor Green
+        Write-Host 'Sign in to Talk to My Hand in the Settings window, then hold Right Ctrl, speak, and let go.'
         Write-Host 'Uninstall any time from Settings > Apps.'
     }
     catch {
         Write-Host ''
-        Write-Host "Talktomyhand was not installed: $($_.Exception.Message)" -ForegroundColor Red
+        Write-Host "Talk to My Hand was not installed: $($_.Exception.Message)" -ForegroundColor Red
     }
 }
